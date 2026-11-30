@@ -1,9 +1,7 @@
-// This program prints a pentagon outline.
-// The top point is at the centre column.
-// The upper sides expand outward.
-// The lower sides remain vertical.
-// The bottom row closes the shape.
-// The width is 2*N+1 and the height is 2*N.
+// This program prints a pentagon outline for odd values of N >= 3.
+// The top point is at the centre column (column 2*(N-1)).
+// Each side has length N stars, total width is 4*N-3 and height is 2*N-1.
+// The upper N rows expand outward by 2 columns per row, and the lower N-1 rows taper inward to the base of N stars.
 
 // Name: Syed Sajid Ali
 // Section: BAI-1A
@@ -16,7 +14,7 @@ int main(void)
 {
     int pattern_size, middle, current_row, current_column;
     int left_position, right_position;
-    int upper_rows, lower_rows;
+    int total_width;
 
     printf("Enter N: ");
     scanf("%d", &pattern_size);
@@ -27,17 +25,16 @@ int main(void)
         return 1;
     }
 
-    middle = pattern_size;
-    upper_rows = pattern_size;
-    lower_rows = pattern_size;
+    middle = 2 * (pattern_size - 1);
+    total_width = 4 * pattern_size - 3;
 
-    // for upper part, expanding upper sides :
-    for (current_row = 0; current_row < upper_rows; current_row++)
+    // Upper part: top point expanding outward to full width
+    for (current_row = 0; current_row < pattern_size; current_row++)
     {
-        left_position = middle - current_row;
-        right_position = middle + current_row;
+        left_position = middle - 2 * current_row;
+        right_position = middle + 2 * current_row;
 
-        for (current_column = 0; current_column <= 2 * middle; current_column++)
+        for (current_column = 0; current_column < total_width; current_column++)
         {
             if (current_column == left_position || current_column == right_position)
             {
@@ -51,19 +48,27 @@ int main(void)
         printf("\n");
     }
 
-    // for lower part, vertical sides and bottom closure :
-    for (current_row = 0; current_row < lower_rows; current_row++)
+    // Lower part: inward-tapering sides and bottom base of N stars
+    for (current_row = 1; current_row < pattern_size; current_row++)
     {
-        left_position = 0;
-        right_position = 2 * middle;
+        left_position = current_row;
+        right_position = (total_width - 1) - current_row;
 
-        for (current_column = 0; current_column <= 2 * middle; current_column++)
+        for (current_column = 0; current_column < total_width; current_column++)
         {
-            if (current_column == left_position || current_column == right_position)
+            if (current_row == pattern_size - 1)
             {
-                printf("*");
+                if (current_column >= left_position && current_column <= right_position &&
+                    (current_column - left_position) % 2 == 0)
+                {
+                    printf("*");
+                }
+                else
+                {
+                    printf(" ");
+                }
             }
-            else if (current_row == lower_rows - 1)
+            else if (current_column == left_position || current_column == right_position)
             {
                 printf("*");
             }

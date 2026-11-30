@@ -1,6 +1,6 @@
-// This program prints the Q5 star pattern.
-// It has top points, upper sides, a middle bar and lower legs.
-// The pattern scales with odd S.
+// This program prints the Q5 5-pointed star pattern for odd values of S >= 3.
+// Total width is 4*S-3, total height is 3*S-2, and the centre column is 2*S-2.
+// It has a top point, upper diagonal sides, horizontal arms of S stars, an inward waist, and two lower legs.
 
 // Name: Syed Sajid Ali
 // Section: BAI-1A
@@ -23,9 +23,9 @@ int main(void)
         return 1;
     }
 
-    row_count = 2 * S + 1;
-    col_count = 4 * S - 1;
-    middle = 2 * S - 1;
+    row_count = 3 * S - 2;
+    col_count = 4 * S - 3;
+    middle = 2 * S - 2;
 
     for (row = 0; row < row_count; row++)
     {
@@ -33,37 +33,49 @@ int main(void)
         {
             draw = 0;
 
-            // check top points
-            if (row == 0 && col == middle)
-            {
-                draw = 1;
-            }
-
-            // check upper sides
-            if (row > 0 && row < S)
+            // Top point and upper diagonal sides
+            if (row < S - 1)
             {
                 if (col == middle - row || col == middle + row)
                 {
                     draw = 1;
                 }
             }
-
-            // check middle bar
-            if (row == S)
+            // Horizontal arms
+            else if (row == S - 1)
             {
-                if (col <= S - 1 || col >= 3 * S - 1)
+                if (col < S || col >= 3 * S - 3)
                 {
                     draw = 1;
                 }
             }
-
-            // check lower legs
-            if (row > S)
+            // Inward waist
+            else if (row <= 2 * S - 2)
             {
-                int r = row - S;
-                if (col == r - 1 || col == col_count - r)
+                int k = row - (S - 1);
+                if (col == k || col == (col_count - 1) - k)
                 {
                     draw = 1;
+                }
+            }
+            // Lower legs
+            else
+            {
+                int k = row - (2 * S - 2);
+                int outer_left = (S - 1) - k;
+                int outer_right = (3 * S - 3) + k;
+                if (col == outer_left || col == outer_right)
+                {
+                    draw = 1;
+                }
+                if (k < S - 1)
+                {
+                    int inner_left = middle - (2 * k - 1);
+                    int inner_right = middle + (2 * k - 1);
+                    if (col == inner_left || col == inner_right)
+                    {
+                        draw = 1;
+                    }
                 }
             }
 

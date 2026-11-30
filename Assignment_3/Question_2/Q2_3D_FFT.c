@@ -195,7 +195,10 @@ int main(void)
 
     for (z = 0; z < N; z++)
     {
-        fft2D(transposed_real_rows[z], transposed_imag_rows[z], N);
+        for (y = 0; y < N; y++)
+        {
+            fft1D(transposed_real_rows[z][y], transposed_imag_rows[z][y], N);
+        }
     }
 
     for (y = 0; y < N; y++)
