@@ -1,12 +1,15 @@
 # Question 4 - Pentagon Pattern
 
-This question is about printing a pentagon pattern. I ask the user for `N` and check that it is odd and at least 3. Then I print the upper part where the sides expand outward from the top point, and the lower part where the sides taper inward to a base of `N` stars.
+Topic: pattern printing, odd number check.
 
-I used simple loops and `if` conditions only. No arrays were needed.
+I ask the user for `N`. I check that `N` is odd and at least 3. I use row and space loops. In the top half, two stars move outward. In the bottom half, stars move inward and the last line makes the base. I run the program for 7 and 21.
 
-### Files
+To run:
 
-- `Q4_Pentagon_Pattern.c`
+```bat
+gcc Q4_Pentagon_Pattern.c -o Q4_Pentagon_Pattern.exe
+Q4_Pentagon_Pattern.exe
+```
 
 ### Flowchart
 
@@ -18,5 +21,5 @@ I used simple loops and `if` conditions only. No arrays were needed.
 
 ### Screenshots
 
-- [Test 1 (N = 7)](Screenshots/Q4_Test_1.png)
-- [Test 2 (N = 21)](Screenshots/Q4_Test_2.png)
+- [Test 1](Screenshots/Q4_Test_1.png)
+- [Test 2](Screenshots/Q4_Test_2.png)

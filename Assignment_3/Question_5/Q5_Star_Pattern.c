@@ -1,93 +1,108 @@
-// This program prints the Q5 5-pointed star pattern for odd values of S >= 3.
-// Total width is 4*S-3, total height is 3*S-2, and the centre column is 2*S-2.
-// It has a top point, upper diagonal sides, horizontal arms of S stars, an inward waist, and two lower legs.
-
 // Name: Syed Sajid Ali
 // Section: BAI-1A
 // Assignment: 3
-// Question: Q5 - STAR PATTERN
+// Question: 5
+
+// small note about pattern: it make five point star for odd N.
+// top point sit in middle column 2N-2. full wide is 4N-3.
+// full tall is 3N-2. it have top, two arms, waist and two legs.
 
 #include <stdio.h>
 
-int main(void)
-{
-    int S, row, col, draw;
-    int row_count, col_count, middle;
+// now below code use for start main work of star :
+int main() {
+    int num;
+    int mid;
+    int row;
+    int space;
+    int step;
+    int left;
+    int right;
+    int in_left;
+    int in_right;
 
-    printf("Enter S: ");
-    scanf("%d", &S);
-
-    if (S < 3 || S % 2 == 0)
-    {
-        printf("Error: S must be an odd number greater than or equal to 3.\n");
+// now below code use for take odd number from user :
+    printf("Enter N: ");
+    if (scanf("%d", &num) != 1) {
+        printf("Invalid input\n");
         return 1;
     }
 
-    row_count = 3 * S - 2;
-    col_count = 4 * S - 3;
-    middle = 2 * S - 2;
+// now below code use for check number is odd and big enough :
+    if (num < 3 || num % 2 == 0) {
+        printf("N must be an odd number >= 3\n");
+        return 1;
+    }
 
-    for (row = 0; row < row_count; row++)
-    {
-        for (col = 0; col < col_count; col++)
-        {
-            draw = 0;
+    mid = 2 * num - 2;
 
-            // Top point and upper diagonal sides
-            if (row < S - 1)
-            {
-                if (col == middle - row || col == middle + row)
-                {
-                    draw = 1;
-                }
-            }
-            // Horizontal arms
-            else if (row == S - 1)
-            {
-                if (col < S || col >= 3 * S - 3)
-                {
-                    draw = 1;
-                }
-            }
-            // Inward waist
-            else if (row <= 2 * S - 2)
-            {
-                int k = row - (S - 1);
-                if (col == k || col == (col_count - 1) - k)
-                {
-                    draw = 1;
-                }
-            }
-            // Lower legs
-            else
-            {
-                int k = row - (2 * S - 2);
-                int outer_left = (S - 1) - k;
-                int outer_right = (3 * S - 3) + k;
-                if (col == outer_left || col == outer_right)
-                {
-                    draw = 1;
-                }
-                if (k < S - 1)
-                {
-                    int inner_left = middle - (2 * k - 1);
-                    int inner_right = middle + (2 * k - 1);
-                    if (col == inner_left || col == inner_right)
-                    {
-                        draw = 1;
-                    }
-                }
-            }
-
-            if (draw)
-            {
-                printf("*");
-            }
-            else
-            {
+// now below code use for print top point and upper sides :
+    for (row = 0; row < num - 1; row++) {
+        if (row == 0) {
+            for (space = 0; space < mid; space++)
                 printf(" ");
-            }
+            printf("*\n");
+        } else {
+            for (space = 0; space < mid - row; space++)
+                printf(" ");
+            printf("*");
+
+            for (space = 0; space < 2 * row - 1; space++)
+                printf(" ");
+            printf("*\n");
         }
+    }
+
+// now below code use for print two straight arms :
+    for (space = 0; space < num; space++)
+        printf("*");
+    for (space = 0; space < 2 * num - 3; space++)
+        printf(" ");
+    for (space = 0; space < num; space++)
+        printf("*");
+    printf("\n");
+
+// now below code use for print waist of star :
+    for (step = 1; step < num; step++) {
+        for (space = 0; space < step; space++)
+            printf(" ");
+        printf("*");
+
+        for (space = 0; space < 4 * num - 5 - 2 * step; space++)
+            printf(" ");
+        printf("*\n");
+    }
+
+// now below code use for print two legs and inner lines :
+    for (step = 1; step < num; step++) {
+        left = (num - 1) - step;
+        right = (3 * num - 3) + step;
+
+        for (space = 0; space < left; space++)
+            printf(" ");
+        printf("*");
+
+        if (step < num - 1) {
+            in_left = mid - (2 * step - 1);
+            in_right = mid + (2 * step - 1);
+
+            for (space = 0; space < in_left - left - 1; space++)
+                printf(" ");
+            printf("*");
+
+            for (space = 0; space < in_right - in_left - 1; space++)
+                printf(" ");
+            printf("*");
+
+            for (space = 0; space < right - in_right - 1; space++)
+                printf(" ");
+            printf("*");
+        } else {
+            for (space = 0; space < right - left - 1; space++)
+                printf(" ");
+            printf("*");
+        }
+
         printf("\n");
     }
 

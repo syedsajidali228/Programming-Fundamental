@@ -1,198 +1,209 @@
 // Name: Syed Sajid Ali
 // Section: BAI-1A
 // Assignment: 3
-// Question: Q7 - GEOMETRIC CONVEX HULL ENGINE
+// Question: 7
+
+// small note: this take points from file and make outer boundary.
+// it start from left most point and wrap around like gift paper.
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 
-typedef struct
-{
+typedef struct {
     int type;
     double x;
     double y;
 } Dot;
 
-typedef struct
-{
+typedef struct {
     int type;
-    double x1, y1;
-    double x2, y2;
+    double x1;
+    double y1;
+    double x2;
+    double y2;
 } Line;
 
-double calculateProperty(void *shape_pointer, int property_type)
-{
-    if (shape_pointer == NULL)
-    {
+// now below code use for line length through shape pointer :
+double calculateProperty(void *shapePtr, int propertyType) {
+    Line *line;
+    double dx;
+    double dy;
+
+    if (shapePtr == NULL || *(int *)shapePtr != 1 || propertyType != 1)
         return -1;
-    }
 
-    int type = *(int *)shape_pointer;
+    line = (Line *)shapePtr;
+    dx = line->x2 - line->x1;
+    dy = line->y2 - line->y1;
 
-    if (type == 1)
-    {
-        Line *line = (Line *)shape_pointer;
-        if (property_type == 1)
-        {
-            double dx = line->x2 - line->x1;
-            double dy = line->y2 - line->y1;
-            return sqrt(dx * dx + dy * dy);
-        }
-    }
-
-    return -1;
+    return sqrt(dx * dx + dy * dy);
 }
 
-int compare_points(const void *a, const void *b)
-{
-    const Dot *point_a = (const Dot *)a;
-    const Dot *point_b = (const Dot *)b;
-
-    if (point_a->x < point_b->x)
-    {
-        return -1;
-    }
-    if (point_a->x > point_b->x)
-    {
-        return 1;
-    }
-    if (point_a->y < point_b->y)
-    {
-        return -1;
-    }
-    if (point_a->y > point_b->y)
-    {
-        return 1;
-    }
-    return 0;
+// now below code use for check turn of three points :
+double crossProduct(Dot first, Dot mid, Dot last) {
+    return (mid.x - first.x) * (last.y - first.y) -
+           (mid.y - first.y) * (last.x - first.x);
 }
 
-double cross_product(Dot a, Dot b, Dot c)
-{
-    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+// now below code use for compare distance without sqrt :
+double distSq(Dot first, Dot second) {
+    double dx = second.x - first.x;
+    double dy = second.y - first.y;
+
+    return dx * dx + dy * dy;
 }
 
-Line *computeConvexHull(const Dot *points, int n, int *hull_edge_count)
-{
-    if (n <= 1)
-    {
-        *hull_edge_count = 0;
+// now below code use for make hull edges by gift wrapping :
+Line *computeConvexHull(const Dot *points, int n, int *hullEdgeCount) {
+    Line *edges;
+    int start = 0;
+    int cur;
+    int next;
+    int pos;
+    int edgeTotal = 0;
+    double turn;
+
+    *hullEdgeCount = 0;
+    if (n < 3)
         return NULL;
+
+    edges = (Line *)malloc(n * sizeof(Line));
+    if (edges == NULL)
+        return NULL;
+
+// now below code use for find left most starting point :
+    for (pos = 1; pos < n; pos++) {
+        if (points[pos].x < points[start].x ||
+            (points[pos].x == points[start].x && points[pos].y < points[start].y))
+            start = pos;
     }
 
-    Dot *sorted_points = (Dot *)malloc(n * sizeof(Dot));
-    for (int i = 0; i < n; i++)
-    {
-        sorted_points[i] = points[i];
-    }
+    cur = start;
 
-    qsort(sorted_points, n, sizeof(Dot), compare_points);
+// now below code use for choose next outer point again and again :
+    do {
+        next = -1;
 
-    Dot *lower_hull = (Dot *)malloc(n * sizeof(Dot));
-    int lower_count = 0;
+        for (pos = 0; pos < n; pos++) {
+            if (pos == cur)
+                continue;
 
-    for (int i = 0; i < n; i++)
-    {
-        while (lower_count >= 2 && cross_product(lower_hull[lower_count - 2], lower_hull[lower_count - 1], sorted_points[i]) <= 0)
-        {
-            lower_count--;
+            if (next == -1) {
+                next = pos;
+                continue;
+            }
+
+            turn = crossProduct(points[cur], points[next], points[pos]);
+
+// now below code use for pick more clockwise or far point :
+            if (turn < 0) {
+                next = pos;
+            } else if (turn == 0 &&
+                       distSq(points[cur], points[pos]) > distSq(points[cur], points[next])) {
+                next = pos;
+            }
         }
-        lower_hull[lower_count] = sorted_points[i];
-        lower_count++;
-    }
 
-    Dot *upper_hull = (Dot *)malloc(n * sizeof(Dot));
-    int upper_count = 0;
+        if (next == -1)
+            break;
 
-    for (int i = n - 1; i >= 0; i--)
-    {
-        while (upper_count >= 2 && cross_product(upper_hull[upper_count - 2], upper_hull[upper_count - 1], sorted_points[i]) <= 0)
-        {
-            upper_count--;
-        }
-        upper_hull[upper_count] = sorted_points[i];
-        upper_count++;
-    }
+// now below code use for save one hull edge as Line :
+        edges[edgeTotal].type = 1;
+        edges[edgeTotal].x1 = points[cur].x;
+        edges[edgeTotal].y1 = points[cur].y;
+        edges[edgeTotal].x2 = points[next].x;
+        edges[edgeTotal].y2 = points[next].y;
+        edgeTotal++;
 
-    int hull_point_count = lower_count + upper_count - 2;
-    Dot *hull_points = (Dot *)malloc(hull_point_count * sizeof(Dot));
+        cur = next;
 
-    for (int i = 0; i < lower_count - 1; i++)
-    {
-        hull_points[i] = lower_hull[i];
-    }
-    for (int i = 0; i < upper_count - 1; i++)
-    {
-        hull_points[lower_count - 1 + i] = upper_hull[i];
-    }
+        if (edgeTotal > n)
+            break;
 
-    int edge_count = hull_point_count;
-    Line *hull_edges = (Line *)malloc(edge_count * sizeof(Line));
+    } while (cur != start);
 
-    for (int i = 0; i < edge_count; i++)
-    {
-        hull_edges[i].type = 1;
-        hull_edges[i].x1 = hull_points[i].x;
-        hull_edges[i].y1 = hull_points[i].y;
-        hull_edges[i].x2 = hull_points[(i + 1) % hull_point_count].x;
-        hull_edges[i].y2 = hull_points[(i + 1) % hull_point_count].y;
-    }
-
-    free(sorted_points);
-    free(lower_hull);
-    free(upper_hull);
-    free(hull_points);
-
-    *hull_edge_count = edge_count;
-    return hull_edges;
+    *hullEdgeCount = edgeTotal;
+    return edges;
 }
 
-int main(void)
-{
-    FILE *file_pointer;
-    int point_count;
+// now below code use for start main work of convex hull :
+int main(int argc, char **argv) {
+    FILE *file;
+    char *file_name = "points.txt";
+    int n;
+    int pos;
+    int edgeNo;
+    int edgeCount;
     Dot *points;
-    int hull_edge_count;
-    Line *hull_edges;
-    double total_perimeter;
+    Line *edges;
+    double len;
+    double total = 0;
 
-    file_pointer = fopen("points.txt", "r");
-    if (file_pointer == NULL)
-    {
-        printf("Could not open points.txt\n");
+// now below code use for take file name if user give it :
+    if (argc > 1)
+        file_name = argv[1];
+
+    file = fopen(file_name, "r");
+    if (file == NULL) {
+        printf("Could not open %s\n", file_name);
         return 1;
     }
 
-    fscanf(file_pointer, "%d", &point_count);
-
-    points = (Dot *)malloc(point_count * sizeof(Dot));
-
-    for (int i = 0; i < point_count; i++)
-    {
-        fscanf(file_pointer, " %lf , %lf", &points[i].x, &points[i].y);
-        points[i].type = 0;
+// now below code use for read point count from file :
+    if (fscanf(file, "%d", &n) != 1 || n < 3) {
+        printf("Bad point count\n");
+        fclose(file);
+        return 1;
     }
 
-    fclose(file_pointer);
-
-    hull_edges = computeConvexHull(points, point_count, &hull_edge_count);
-
-    total_perimeter = 0;
-
-    for (int i = 0; i < hull_edge_count; i++)
-    {
-        double edge_length = calculateProperty(&hull_edges[i], 1);
-        total_perimeter += edge_length;
-        printf("Edge %d: (%.2f, %.2f) to (%.2f, %.2f), length = %.2f\n",
-               i + 1, hull_edges[i].x1, hull_edges[i].y1,
-               hull_edges[i].x2, hull_edges[i].y2, edge_length);
+// now below code use for give memory to point array :
+    points = (Dot *)malloc(n * sizeof(Dot));
+    if (points == NULL) {
+        printf("Memory allocation failed\n");
+        fclose(file);
+        return 1;
     }
 
-    printf("Total perimeter = %.2f\n", total_perimeter);
+// now below code use for read all x y points from file :
+    for (pos = 0; pos < n; pos++) {
+        if (fscanf(file, " %lf , %lf", &points[pos].x, &points[pos].y) != 2) {
+            printf("Bad point data\n");
+            free(points);
+            fclose(file);
+            return 1;
+        }
+        points[pos].type = 0;
+    }
+    fclose(file);
 
+// now below code use for build hull edges array :
+    edges = computeConvexHull(points, n, &edgeCount);
+    if (edges == NULL || edgeCount < 3) {
+        printf("Could not build a hull\n");
+        free(points);
+        free(edges);
+        return 1;
+    }
+
+// now below code use for print every edge and total perimeter :
+    for (edgeNo = 0; edgeNo < edgeCount; edgeNo++) {
+        len = calculateProperty(&edges[edgeNo], 1);
+        total = total + len;
+
+        printf("Edge %d: (%.2f, %.2f) -> (%.2f, %.2f)  length = %.2f\n",
+               edgeNo + 1,
+               edges[edgeNo].x1,
+               edges[edgeNo].y1,
+               edges[edgeNo].x2,
+               edges[edgeNo].y2,
+               len);
+    }
+
+    printf("Total perimeter = %.2f\n", total);
+
+// now below code use for free all memory before finish :
     free(points);
-    free(hull_edges);
-
+    free(edges);
     return 0;
 }

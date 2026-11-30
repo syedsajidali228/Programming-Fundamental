@@ -1,12 +1,15 @@
 # Question 5 - Star Pattern
 
-This question is about printing a 5-pointed star pattern. I ask the user for `S` and check that it is odd and at least 3. Then I use row and column loops and a `draw` variable to print the top point, upper diagonal sides, horizontal arms, inward waist, and lower legs.
+Topic: pattern printing, five point star.
 
-I used simple loops and `if` conditions.
+I ask the user for `N`. I check that `N` is odd and at least 3. I use simple row and space loops. I print the top point, upper sides, two arms, waist, and two legs of the star. I run the program for 7 and 21.
 
-### Files
+To run:
 
-- `Q5_Star_Pattern.c`
+```bat
+gcc Q5_Star_Pattern.c -o Q5_Star_Pattern.exe
+Q5_Star_Pattern.exe
+```
 
 ### Flowchart
 
@@ -18,5 +21,5 @@ I used simple loops and `if` conditions.
 
 ### Screenshots
 
-- [Test 1 (S = 7)](Screenshots/Q5_Test_1.png)
-- [Test 2 (S = 21)](Screenshots/Q5_Test_2.png)
+- [Test 1](Screenshots/Q5_Test_1.png)
+- [Test 2](Screenshots/Q5_Test_2.png)
