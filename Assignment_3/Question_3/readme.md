@@ -1,10 +1,7 @@
-# Question 3
+# Question 3 - Polymorphic Geometry Engine
 
-Topic: Question 3
+This question is about shapes and their properties.
 
-## Pseudocode
+The program stores different shapes using void pointers and calculates properties like area, perimeter and distance.
 
-![Pseudocode Part 1](Q3_Pseudocode_Part-01.jpg)
-
-![Pseudocode Part 2](Q3_Pseudocode_Part-02.jpg)
-
+The main C topics used here are structures, void pointers and switch-case.

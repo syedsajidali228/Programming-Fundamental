@@ -1,10 +1,7 @@
-# Question 2
+# Question 2 - 3D FFT
 
-Topic: 3D Fast Fourier Transform (FFT)
+This question is about a 3D Fast Fourier Transform.
 
-Topics: Pointers & Pointer Mapping, Multi-Dimensional Dynamic Allocation, Fast Fourier Transform (FFT), Matrix Transposition, File I/O.
+The program reads a 3D grid, applies 2D FFT to each sheet, transposes the volume, applies FFT again, and prints the magnitude at z = 0.
 
-## Pseudocode
-
-![Pseudocode Part 1](Q2_Pseudocode_Part-01.jpg)
-
+The main C topics used here are dynamic memory, pointer mapping and FFT.

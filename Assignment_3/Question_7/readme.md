@@ -1,14 +1,7 @@
-# Question 7
+# Question 7 - Convex Hull
 
-Topic: Geometric Convex Hull Engine
+This question is about finding the convex hull of points.
 
-Topics: Structures, Type-Tagged Polymorphism, Dynamic Arrays of Structs, File Parsing (CSV format), Computational Geometry.
+The program reads points from a file, builds the convex hull, and prints each edge length and total perimeter.
 
-## Pseudocode
-
-![Pseudocode Part 1](Q7_Pseudocode_Part-01.jpg)
-
-![Pseudocode Part 2](Q7_Pseudocode_Part-02.jpg)
-
-![Pseudocode Part 3](Q7_Pseudocode_Part-03.jpg)
-
+The main C topics used here are sorting, structures and dynamic memory.

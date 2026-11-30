@@ -1,12 +1,7 @@
-# Question 6
+# Question 6 - Taxicab Numbers
 
-Topic: Taxicab Numbers
+This question is about Ramanujan-Hardy taxicab numbers.
 
-Topics: Recursion, Algorithmic Complexity, Number Theory.
+The program finds the first N numbers that can be written as a sum of two cubes in two different ways.
 
-## Pseudocode
-
-![Pseudocode Part 1](Q6_Pseudocode_Part-01.jpg)
-
-![Pseudocode Part 2](Q6_Pseudocode_Part-02.jpg)
-
+The main C topics used here are min-heap, structures and dynamic memory.

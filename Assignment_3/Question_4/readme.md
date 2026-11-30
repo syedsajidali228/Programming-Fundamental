@@ -1,8 +1,7 @@
-# Question 4
+# Question 4 - Pentagon Pattern
 
-Topic: Question 4
+This question is about printing a pentagon pattern.
 
-## Pseudocode
+The program asks for N and prints a pentagon outline for odd values of N.
 
-![Pseudocode Part 1](Q4_Pseudocode_Part-01.jpg)
-
+The main C topics used here are loops and conditions.

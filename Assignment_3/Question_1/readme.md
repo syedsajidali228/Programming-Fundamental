@@ -1,10 +1,7 @@
-# Question 1
+# Question 1 - Game of Life
 
-Topic: Conway's Game of Life
+This question is about Conway's Game of Life.
 
-Topics: Command-Line Arguments, Dynamic Memory Allocation (malloc/free), 2D Arrays via Double Pointers, File Handling.
+The program reads a grid from a file and runs it for some generations. It checks the neighbours of every cell and decides if the cell stays alive, dies, or becomes alive.
 
-## Pseudocode
-
-![Pseudocode Part 1](Q1_Pseudocode_Part-01.jpg)
-
+The main C topics used here are dynamic 2D arrays, file handling and loops.

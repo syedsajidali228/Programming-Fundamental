@@ -1,8 +1,7 @@
-# Question 5
+# Question 5 - Star Pattern
 
-Topic: Question 5
+This question is about printing a star pattern.
 
-## Pseudocode
+The program asks for S and prints a star pattern for odd values of S.
 
-![Pseudocode Part 1](Q5_Pseudocode_Part-01.jpg)
-
+The main C topics used here are loops and conditions.
