@@ -1,12 +1,20 @@
 # Question 3 - Polymorphic Geometry Engine
 
-This question is about shapes and their properties.
+This question is about different shapes and their properties. I made structures for Dot, Line, Triangle, Square and Rectangle. Every structure starts with int type. I use a void pointer and calculateProperty to find the required property based on the type.
 
-The program stores different shapes using void pointers and calculates properties like area, perimeter and distance.
-
-The main C topics used here are structures, void pointers and switch-case.
+I used malloc for each shape and stored them in a void pointer array. I also freed all shapes at the end.
 
 ### Files
-- C source file
-- Pseudocode images
-- Flowchart images
+
+- Q3_Polymorphic_Geometry.c
+
+### Flowchart
+
+![Flowchart Part 1](Q3_Flowchart_Part1.jpeg)
+![Flowchart Part 2](Q3_Flowchart_Part2.jpeg)
+![Flowchart Part 3](Q3_Flowchart_Part3.jpeg)
+
+### Pseudocode
+
+![Pseudocode Part 1](Q3_Pseudocode_Part-01.jpg)
+![Pseudocode Part 2](Q3_Pseudocode_Part-02.jpg)
